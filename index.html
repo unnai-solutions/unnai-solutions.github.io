@@ -5,79 +5,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UNNA Intelligence — AI & Workflow Automation</title>
   <style>
+    :root {
+      --bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --surface: #f8fafc;
+      --accent: #0b57d0;
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 780px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 820px;
       margin: 3.5rem auto;
       padding: 0 1.25rem;
       line-height: 1.6;
-      color: #111;
+      color: var(--text);
+      background: var(--bg);
     }
-    a { color: #0b57d0; }
-    .meta { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0 1.75rem; }
+    h1 { margin: 0 0 0.4rem; font-size: 2rem; letter-spacing: -0.02em; }
+    .lead { margin: 0 0 1.25rem; color: var(--muted); font-size: 1.05rem; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .links a { color: var(--accent); font-weight: 500; text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
     .card {
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 1.5rem;
-      margin-top: 1.25rem;
+      background: var(--bg);
     }
+    .card h2 { margin: 0 0 0.35rem; font-size: 1.25rem; }
+    .card .subtitle { margin: 0 0 1.15rem; color: var(--muted); font-size: 0.95rem; }
     .flow {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
-      margin: 1rem 0;
-      font-size: 0.92rem;
+      gap: 0.45rem;
+      padding: 0.9rem;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
     }
     .node {
+      background: #fff;
       border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      border-radius: 8px;
-      padding: 0.4rem 0.7rem;
+      border-radius: 7px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.88rem;
       font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
     }
-    .arrow { color: #64748b; font-weight: 700; }
-    ul { padding-left: 1.2rem; margin: 0.75rem 0; }
-    .note { font-size: 0.92rem; color: #475569; margin-top: 1rem; }
+    .arrow { color: #64748b; font-weight: 700; user-select: none; }
+    .stages {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+    .stages li {
+      padding-left: 1rem;
+      border-left: 2px solid #cbd5e1;
+      font-size: 0.95rem;
+    }
+    .note {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <h1>UNNA Intelligence</h1>
-  <p>AI workflow automation, data hygiene, and reliable operational digests.</p>
+  <p class="lead">AI workflow automation, data hygiene, and reliable operational digests.</p>
 
-  <div class="meta">
-    <a href="https://www.unnai.es">Main portfolio (unnai.es)</a>
+  <nav class="links" aria-label="Primary links">
+    <a href="https://www.unnai.es">Portfolio (unnai.es)</a>
     <a href="https://github.com/unnai-solutions">GitHub org</a>
     <a href="https://github.com/unnai-solutions/n8n-remote-job-digest">n8n workflow repo</a>
-  </div>
+  </nav>
 
-  <div class="card">
-    <h2>Featured Pipeline: Remote Job Digest</h2>
+  <section class="card" aria-labelledby="featured-title">
+    <h2 id="featured-title">Featured Pipeline: Remote Job Digest</h2>
+    <p class="subtitle">Automated ingestion, normalization, LLM enrichment, deduplication, and batched delivery.</p>
 
-    <div class="flow" aria-label="Architecture flow">
+    <div class="flow" role="group" aria-label="Pipeline architecture">
       <span class="node">Webhook / RSS</span>
-      <span class="arrow">→</span>
+      <span class="arrow" aria-hidden="true">→</span>
       <span class="node">Filter / Normalize</span>
-      <span class="arrow">→</span>
+      <span class="arrow" aria-hidden="true">→</span>
       <span class="node">LLM</span>
-      <span class="arrow">→</span>
+      <span class="arrow" aria-hidden="true">→</span>
       <span class="node">Google Sheets dedup</span>
-      <span class="arrow">→</span>
+      <span class="arrow" aria-hidden="true">→</span>
       <span class="node">Gmail</span>
     </div>
 
-    <ul>
-      <li><strong>Webhook / RSS:</strong> ingests raw job feeds on a scheduled trigger.</li>
-      <li><strong>Filter / Normalize:</strong> enforces schema, trims noise, and standardizes fields.</li>
-      <li><strong>LLM:</strong> extracts role fit, stack tags, and concise summaries.</li>
-      <li><strong>Google Sheets dedup:</strong> checks canonical keys/hashes so repeats never slip through.</li>
-      <li><strong>Gmail:</strong> delivers a single batched digest instead of fragmented alerts.</li>
+    <ul class="stages">
+      <li><strong>Webhook / RSS:</strong> triggers scheduled ingestion from external feeds or incoming payloads.</li>
+      <li><strong>Filter / Normalize:</strong> enforces schema, drops noise, and standardizes job fields.</li>
+      <li><strong>LLM:</strong> extracts role fit, stack tags, and concise summaries for scanning.</li>
+      <li><strong>Google Sheets dedup:</strong> checks canonical keys/hashes so duplicate listings are skipped.</li>
+      <li><strong>Gmail:</strong> sends one consolidated digest instead of fragmented real-time alerts.</li>
     </ul>
 
     <p class="note">
-      <strong>Production hygiene:</strong> deterministic deduplication before sending, traceable run logs,
-      and zero hardcoded webhooks, API keys, recipients, or sheet IDs in public exports.
+      <strong>Security &amp; traceability:</strong> deterministic deduplication before dispatch, run-level
+      auditability, and zero hardcoded webhooks, API keys, recipients, or sheet IDs in public exports.
     </p>
-  </div>
+  </section>
 </body>
 </html>
