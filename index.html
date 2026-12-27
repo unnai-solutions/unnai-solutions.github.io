@@ -3,20 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UNNA Solutions — AI & Automation</title>
+  <title>UNNA Intelligence — AI & Workflow Automation</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 4rem auto; padding: 0 1.25rem; line-height: 1.6; color: #111; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 780px;
+      margin: 3.5rem auto;
+      padding: 0 1.25rem;
+      line-height: 1.6;
+      color: #111;
+    }
     a { color: #0b57d0; }
-    .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.25rem; margin-top: 1.5rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0 1.75rem; }
+    .card {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+    }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+    .node {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 0.4rem 0.7rem;
+      font-weight: 600;
+    }
+    .arrow { color: #64748b; font-weight: 700; }
+    ul { padding-left: 1.2rem; margin: 0.75rem 0; }
+    .note { font-size: 0.92rem; color: #475569; margin-top: 1rem; }
   </style>
 </head>
 <body>
-  <h1>UNNA Solutions</h1>
-  <p>AI workflow automation, data hygiene, and practical business tools.</p>
-  <p><a href="https://www.unnai.es">Visit main portfolio (unnai.es)</a></p>
+  <h1>UNNA Intelligence</h1>
+  <p>AI workflow automation, data hygiene, and reliable operational digests.</p>
+
+  <div class="meta">
+    <a href="https://www.unnai.es">Main portfolio (unnai.es)</a>
+    <a href="https://github.com/unnai-solutions">GitHub org</a>
+    <a href="https://github.com/unnai-solutions/n8n-remote-job-digest">n8n workflow repo</a>
+  </div>
+
   <div class="card">
-    <h2>Featured Pipeline</h2>
-    <p>n8n remote job digest: source normalization, conditional filtering, AI summarization, deduplication, and consolidated email delivery.</p>
+    <h2>Featured Pipeline: Remote Job Digest</h2>
+
+    <div class="flow" aria-label="Architecture flow">
+      <span class="node">Webhook / RSS</span>
+      <span class="arrow">→</span>
+      <span class="node">Filter / Normalize</span>
+      <span class="arrow">→</span>
+      <span class="node">LLM</span>
+      <span class="arrow">→</span>
+      <span class="node">Google Sheets dedup</span>
+      <span class="arrow">→</span>
+      <span class="node">Gmail</span>
+    </div>
+
+    <ul>
+      <li><strong>Webhook / RSS:</strong> ingests raw job feeds on a scheduled trigger.</li>
+      <li><strong>Filter / Normalize:</strong> enforces schema, trims noise, and standardizes fields.</li>
+      <li><strong>LLM:</strong> extracts role fit, stack tags, and concise summaries.</li>
+      <li><strong>Google Sheets dedup:</strong> checks canonical keys/hashes so repeats never slip through.</li>
+      <li><strong>Gmail:</strong> delivers a single batched digest instead of fragmented alerts.</li>
+    </ul>
+
+    <p class="note">
+      <strong>Production hygiene:</strong> deterministic deduplication before sending, traceable run logs,
+      and zero hardcoded webhooks, API keys, recipients, or sheet IDs in public exports.
+    </p>
   </div>
 </body>
 </html>
