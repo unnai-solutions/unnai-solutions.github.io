@@ -98,25 +98,21 @@
     <h2 id="featured-title">Featured Pipeline: Remote Job Digest</h2>
     <p class="subtitle">Automated ingestion, normalization, LLM enrichment, deduplication, and batched delivery.</p>
 
-    <div class="flow" role="group" aria-label="Pipeline architecture">
-      <span class="node">Webhook / RSS</span>
-      <span class="arrow" aria-hidden="true">→</span>
-      <span class="node">Filter / Normalize</span>
-      <span class="arrow" aria-hidden="true">→</span>
-      <span class="node">LLM</span>
-      <span class="arrow" aria-hidden="true">→</span>
-      <span class="node">Google Sheets dedup</span>
-      <span class="arrow" aria-hidden="true">→</span>
-      <span class="node">Gmail</span>
-    </div>
+   <div class="pipeline-diagram">
+  <span>Webhook / RSS</span> →
+  <span>Filter / Normalize</span> →
+  <span>Google Sheets dedup</span> →
+  <span>LLM</span> →
+  <span>Gmail + Sheets log</span>
+</div>
 
-    <ul class="stages">
-      <li><strong>Webhook / RSS:</strong> triggers scheduled ingestion from external feeds or incoming payloads.</li>
-      <li><strong>Filter / Normalize:</strong> enforces schema, drops noise, and standardizes job fields.</li>
-      <li><strong>LLM:</strong> extracts role fit, stack tags, and concise summaries for scanning.</li>
-      <li><strong>Google Sheets dedup:</strong> checks canonical keys/hashes so duplicate listings are skipped.</li>
-      <li><strong>Gmail:</strong> sends one consolidated digest instead of fragmented real-time alerts.</li>
-    </ul>
+<ul class="pipeline-notes">
+  <li><strong>Webhook / RSS:</strong> dispara la ingesta programada desde fuentes externas o payloads entrantes.</li>
+  <li><strong>Filter / Normalize:</strong> valida esquema, descarta ruido y estandariza campos.</li>
+  <li><strong>Google Sheets dedup:</strong> comprueba claves canónicas o hashes antes de gastar tokens en el modelo.</li>
+  <li><strong>LLM:</strong> extrae encaje, etiquetas de stack y resúmenes listos para escanear.</li>
+  <li><strong>Gmail + Sheets log:</strong> envía un digest consolidado y registra el histórico sin duplicados.</li>
+</ul>
 
     <p class="note">
       <strong>Security &amp; traceability:</strong> deterministic deduplication before dispatch, run-level
