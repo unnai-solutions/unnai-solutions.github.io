@@ -82,6 +82,19 @@
       font-size: 0.9rem;
       color: var(--muted);
     }
+    .preview { margin: 1.25rem 0 0; }
+.preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.preview figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
   </style>
 </head>
 <body>
@@ -128,5 +141,9 @@
       rules, integrations, and rollout are scoped in phases via <code>unnai.es</code>.
     </p>
   </section>
+  <figure class="preview">
+      <img src="https://raw.githubusercontent.com/unnai-solutions/workflow.sanitized.json/main/Flujo_Busqueda_empleo%20-%20copia.png" alt="Remote Job Digest sample email">
+      <figcaption>Sample output (anonymized email digest preview).</figcaption>
+    </figure>
 </body>
 </html>
